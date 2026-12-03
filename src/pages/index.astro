@@ -14,7 +14,7 @@ const articles = await getCollection('articles');
 const articlesList = articles
   .sort((a, b) => new Date(a.data.publishedDate).getTime() - new Date(b.data.publishedDate).getTime())
   .map(article => ({
-    slug: `/articles/${article.slug}`,
+    slug: `/articles/${article.id}`,
     title: article.data.title,
     desc: article.data.description
   }));
@@ -46,24 +46,16 @@ const bio = await bioModules['../content/bio.md']() as any;
     <meta name="twitter:image"       content="/images/og-banner.png" />
 
     <!-- Structured data -->
-    <script type="application/ld+json">
-    {JSON.stringify({
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebSite",
       "url": site.url,
       "name": "Keel Inc.",
       "description": site.desc,
       "creator": { "@type": "Person", "name": "Richard Keelan" },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": `${site.url}/search?q={search_term_string}`,
-        "query-input": "required name=search_term_string"
-      }
-    })}
-    </script>
+    })} />
 
-    <script type="application/ld+json">
-    {JSON.stringify({
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "ItemList",
       "itemListElement": articlesList.map((g, i) => ({
@@ -72,8 +64,7 @@ const bio = await bioModules['../content/bio.md']() as any;
         "name": g.title,
         "url": `${site.url}${g.slug}`
       }))
-    })}
-    </script>
+    })} />
   </Fragment>
 
   <header class="py-12 text-center">

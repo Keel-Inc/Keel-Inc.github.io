@@ -28,7 +28,7 @@ The site uses Astro's content collections for managing articles:
 
 - **Content location**: `src/content/articles/` organized in series subfolders:
   - `medtech/` - "Modern Embedded Development for MedTech" series
-- **Schema definition**: `src/content/config.ts` defines the article schema with required fields:
+- **Schema definition**: `src/content.config.ts` defines the article schema with required fields:
   - `title`: Article title (appears in frontmatter, not as H1 in content)
   - `series`: Article series name
   - `description`: Short description

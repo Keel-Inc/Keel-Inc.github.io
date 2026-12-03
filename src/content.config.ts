@@ -11,9 +11,27 @@ const articleSchema = z.object({
   modifiedDate: z.date()
 });
 
+const articleFiles = new Map<string, string>();
+
+// The id is the last part of the article's URL, so it leaves out the series folder. Astro's own check for duplicate
+// ids can miss them, because it loads files concurrently.
+function articleId({ entry, data }: { entry: string; data: Record<string, unknown> }) {
+  const id = String(data.slug ?? entry.replace(/^.*\/|\.mdx?$/g, ""));
+  const other = articleFiles.get(id);
+  if (other && other !== entry) {
+    throw new Error(`${other} and ${entry} have the same URL: /articles/${id}`);
+  }
+  articleFiles.set(id, entry);
+  return id;
+}
+
 export const collections = {
   articles: defineCollection({
-    loader: glob({ pattern: ["**/*.md", "**/*.mdx"], base: "./src/content/articles" }),
+    loader: glob({
+      pattern: ["**/*.md", "**/*.mdx"],
+      base: "./src/content/articles",
+      generateId: articleId
+    }),
     schema: articleSchema
   })
 };
