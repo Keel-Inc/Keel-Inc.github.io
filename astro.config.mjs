@@ -8,6 +8,8 @@ import astroMermaid from 'astro-mermaid';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://keel-inc.github.io',
+  // Fail the build, rather than warn, if two pages have the same URL
+  prerenderConflictBehavior: 'error',
   integrations: [mdx(), astroMermaid({
     mermaidConfig: {
       look: 'handDrawn',
